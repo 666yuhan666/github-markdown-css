@@ -62,6 +62,53 @@ There are 7 themes provided in this package:
 - **github-markdown-dark-colorblind.css**: Dark Protanopia & Deuteranopia.
 - **github-markdown-light-colorblind.css**: Light Protanopia & Deuteranopia.
 
+## Compact Mode
+
+For mobile devices or when you need to display more content in less space, you can use the compact mode by adding the `compact` class to the `markdown-body` container.
+
+### Usage
+
+```html
+<article class="markdown-body compact">
+	<h1>Unicorns</h1>
+	<p>All the things</p>
+</article>
+```
+
+### Spacing Comparison
+
+| Element | Default | Compact | Reduction |
+|---------|---------|---------|-----------|
+| Heading top margin | 24px | 16px | 33% |
+| Heading bottom margin | 16px | 8px | 50% |
+| Paragraph bottom margin | 10px | 6px | 40% |
+| Block element bottom margin | 16px | 8px | 50% |
+| List padding-left | 2em | 1.5em | 25% |
+
+### Custom Spacing
+
+You can also customize the spacing by overriding the CSS variables:
+
+```css
+.markdown-body {
+	--spacing-heading-top: 18px;
+	--spacing-heading-bottom: 10px;
+	--spacing-paragraph-bottom: 8px;
+	--spacing-block-bottom: 10px;
+	--spacing-list-padding: 1.75em;
+}
+```
+
+### Available Variables
+
+| Variable | Default Value | Description |
+|----------|---------------|-------------|
+| `--spacing-heading-top` | `24px` | Margin above headings |
+| `--spacing-heading-bottom` | `16px` | Margin below headings |
+| `--spacing-paragraph-bottom` | `10px` | Margin below paragraphs |
+| `--spacing-block-bottom` | `16px` | Margin below block elements (blockquote, ul, ol, table, pre, etc.) |
+| `--spacing-list-padding` | `2em` | Left padding for lists |
+
 ## How
 
 See [`generate-github-markdown-css`](https://github.com/sindresorhus/generate-github-markdown-css) for how it's generated and ability to generate your own.
