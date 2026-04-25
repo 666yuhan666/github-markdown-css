@@ -10,6 +10,19 @@
   --fontStack-monospace: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
   --fontStack-sansSerif: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
   --fgColor-accent: Highlight;
+  --spacing-heading-top: var(--base-size-24);
+  --spacing-heading-bottom: var(--base-size-16);
+  --spacing-paragraph-bottom: 10px;
+  --spacing-block-bottom: var(--base-size-16);
+  --spacing-list-padding: 2em;
+}
+
+.markdown-body.compact {
+  --spacing-heading-top: var(--base-size-16);
+  --spacing-heading-bottom: var(--base-size-8);
+  --spacing-paragraph-bottom: 6px;
+  --spacing-block-bottom: var(--base-size-8);
+  --spacing-list-padding: 1.5em;
 }
 @media (prefers-color-scheme: dark) {
   .markdown-body, [data-theme="dark"] {
@@ -403,8 +416,8 @@
 .markdown-body h4,
 .markdown-body h5,
 .markdown-body h6 {
-  margin-top: var(--base-size-24);
-  margin-bottom: var(--base-size-16);
+  margin-top: var(--spacing-heading-top);
+  margin-bottom: var(--spacing-heading-bottom);
   font-weight: var(--base-text-weight-semibold, 600);
   line-height: 1.25;
 }
@@ -439,7 +452,7 @@
 
 .markdown-body p {
   margin-top: 0;
-  margin-bottom: 10px;
+  margin-bottom: var(--spacing-paragraph-bottom);
 }
 
 .markdown-body blockquote {
@@ -453,7 +466,7 @@
 .markdown-body ol {
   margin-top: 0;
   margin-bottom: 0;
-  padding-left: 2em;
+  padding-left: var(--spacing-list-padding);
 }
 
 .markdown-body ol ol,
@@ -552,7 +565,7 @@
 .markdown-body pre,
 .markdown-body details {
   margin-top: 0;
-  margin-bottom: var(--base-size-16);
+  margin-bottom: var(--spacing-block-bottom);
 }
 
 .markdown-body blockquote>:first-child {

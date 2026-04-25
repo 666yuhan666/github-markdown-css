@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compact Mode Demo - github-markdown-css</title>
+    <link rel="stylesheet" href="github-markdown.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Noto Sans, Helvetica, Arial, sans-serif;
+            background-color: #f6f8fa;
+        }
+        
+        .demo-container {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+        
+        .demo-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .demo-header h1 {
+            margin: 0 0 10px 0;
+            color: #24292f;
+        }
+        
+        .demo-header p {
+            margin: 0;
+            color: #57606a;
+        }
+        
+        .mode-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .mode-toggle button {
+            padding: 10px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #d1d9e0;
+            border-radius: 6px;
+            background-color: #f6f8fa;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .mode-toggle button:hover {
+            background-color: #f3f4f6;
+        }
+        
+        .mode-toggle button.active {
+            background-color: #0969da;
+            color: white;
+            border-color: #0969da;
+        }
+        
+        .mode-toggle button.active:hover {
+            background-color: #0860c8;
+        }
+        
+        .comparison-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 767px) {
+            .comparison-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .panel {
+            background-color: white;
+            border-radius: 8px;
+            border: 1px solid #d1d9e0;
+            overflow: hidden;
+        }
+        
+        .panel-header {
+            padding: 12px 16px;
+            background-color: #f6f8fa;
+            border-bottom: 1px solid #d1d9e0;
+            font-weight: 600;
+            color: #24292f;
+        }
+        
+        .panel-content {
+            padding: 20px;
+        }
+        
+        .panel-content .markdown-body {
+            box-sizing: border-box;
+            min-width: 200px;
+            max-width: 980px;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .info-box {
+            background-color: #ddf4ff;
+            border-left: 3px solid #0969da;
+            padding: 12px 16px;
+            margin-top: 20px;
+            border-radius: 6px;
+        }
+        
+        .info-box h3 {
+            margin: 0 0 8px 0;
+            color: #0550ae;
+            font-size: 14px;
+        }
+        
+        .info-box ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #24292f;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .info-box li {
+            margin-bottom: 4px;
+        }
+        
+        .single-demo {
+            display: none;
+        }
+        
+        .single-demo.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="demo-header">
+            <h1>github-markdown-css Compact Mode Demo</h1>
+            <p>体验更紧凑的阅读模式，适合小屏幕或密集内容展示</p>
+        </div>
+        
+        <div class="mode-toggle">
+            <button id="btn-comparison" class="active">对比模式</button>
+            <button id="btn-normal">默认模式</button>
+            <button id="btn-compact">Compact 模式</button>
+        </div>
+        
+        <div id="comparison-view" class="single-demo active">
+            <div class="info-box">
+                <h3>Compact 模式优化内容：</h3>
+                <ul>
+                    <li>标题上边距：24px → 16px (减少 33%)</li>
+                    <li>标题下边距：16px → 8px (减少 50%)</li>
+                    <li>段落下边距：10px → 6px (减少 40%)</li>
+                    <li>块级元素下边距：16px → 8px (减少 50%)</li>
+                    <li>列表缩进：2em → 1.5em (减少 25%)</li>
+                </ul>
+            </div>
+            
+            <div class="comparison-container">
+                <div class="panel">
+                    <div class="panel-header">默认模式</div>
+                    <div class="panel-content">
+                        <article class="markdown-body" id="normal-content">
+                            <h1>文档标题</h1>
+                            
+                            <p>这是第一段内容。在默认模式下，段落之间的间距比较宽松，适合阅读。</p>
+                            
+                            <p>这是第二段内容。您可以对比左右两边的间距差异。</p>
+                            
+                            <h2>二级标题</h2>
+                            
+                            <p>二级标题下方的内容。看看标题和段落之间的间距。</p>
+                            
+                            <h3>三级标题</h3>
+                            
+                            <ul>
+                                <li>列表项 1：默认缩进是 2em</li>
+                                <li>列表项 2：每个列表项的间距</li>
+                                <li>列表项 3：嵌套列表示例
+                                    <ul>
+                                        <li>嵌套列表项 1</li>
+                                        <li>嵌套列表项 2</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            
+                            <h2>代码块示例</h2>
+                            
+                            <pre><code>function hello() {
+    console.log('Hello, World!');
+}
+
+// 这是一个函数示例
+const greeting = (name) => {
+    return `Hello, ${name}!`;
+};</code></pre>
+                            
+                            <h2>引用块</h2>
+                            
+                            <blockquote>
+                                <p>这是一个引用块。在紧凑模式下，引用块前后的间距会更小。</p>
+                                <p>引用块内的第二段内容。</p>
+                            </blockquote>
+                            
+                            <h3>最后一个标题</h3>
+                            
+                            <p>文档的最后一段内容。对比一下整体的紧凑程度。</p>
+                        </article>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <div class="panel-header">Compact 模式</div>
+                    <div class="panel-content">
+                        <article class="markdown-body compact" id="compact-content">
+                            <h1>文档标题</h1>
+                            
+                            <p>这是第一段内容。在默认模式下，段落之间的间距比较宽松，适合阅读。</p>
+                            
+                            <p>这是第二段内容。您可以对比左右两边的间距差异。</p>
+                            
+                            <h2>二级标题</h2>
+                            
+                            <p>二级标题下方的内容。看看标题和段落之间的间距。</p>
+                            
+                            <h3>三级标题</h3>
+                            
+                            <ul>
+                                <li>列表项 1：默认缩进是 2em</li>
+                                <li>列表项 2：每个列表项的间距</li>
+                                <li>列表项 3：嵌套列表示例
+                                    <ul>
+                                        <li>嵌套列表项 1</li>
+                                        <li>嵌套列表项 2</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                            
+                            <h2>代码块示例</h2>
+                            
+                            <pre><code>function hello() {
+    console.log('Hello, World!');
+}
+
+// 这是一个函数示例
+const greeting = (name) => {
+    return `Hello, ${name}!`;
+};</code></pre>
+                            
+                            <h2>引用块</h2>
+                            
+                            <blockquote>
+                                <p>这是一个引用块。在紧凑模式下，引用块前后的间距会更小。</p>
+                                <p>引用块内的第二段内容。</p>
+                            </blockquote>
+                            
+                            <h3>最后一个标题</h3>
+                            
+                            <p>文档的最后一段内容。对比一下整体的紧凑程度。</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="normal-view" class="single-demo">
+            <div class="panel">
+                <div class="panel-header">默认模式 - 完整预览</div>
+                <div class="panel-content">
+                    <article class="markdown-body">
+                        <h1>github-markdown-css 使用示例</h1>
+                        
+                        <p>这是一个完整的 Markdown 渲染示例，展示了默认模式下的样式效果。</p>
+                        
+                        <h2>安装</h2>
+                        
+                        <pre><code>npm install github-markdown-css</code></pre>
+                        
+                        <h2>基本用法</h2>
+                        
+                        <p>只需在容器元素上添加 <code>markdown-body</code> 类即可：</p>
+                        
+                        <blockquote>
+                            <p>提示：默认模式适合大多数阅读场景，间距舒适易读。</p>
+                        </blockquote>
+                        
+                        <h3>功能列表</h3>
+                        
+                        <ul>
+                            <li>支持自动明暗主题切换</li>
+                            <li>精确复刻 GitHub 样式</li>
+                            <li>完整的 Markdown 元素支持
+                                <ul>
+                                    <li>标题 (h1-h6)</li>
+                                    <li>段落和引用</li>
+                                    <li>有序和无序列表</li>
+                                    <li>代码块和行内代码</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <h2>注意事项</h2>
+                        
+                        <p>在小屏幕设备上，如果需要展示更多内容，可以考虑使用 Compact 模式。</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+        
+        <div id="compact-view" class="single-demo">
+            <div class="panel">
+                <div class="panel-header">Compact 模式 - 完整预览</div>
+                <div class="panel-content">
+                    <article class="markdown-body compact">
+                        <h1>github-markdown-css 使用示例</h1>
+                        
+                        <p>这是一个完整的 Markdown 渲染示例，展示了 Compact 模式下的样式效果。</p>
+                        
+                        <h2>安装</h2>
+                        
+                        <pre><code>npm install github-markdown-css</code></pre>
+                        
+                        <h2>基本用法</h2>
+                        
+                        <p>只需在容器元素上添加 <code>markdown-body compact</code> 类即可：</p>
+                        
+                        <blockquote>
+                            <p>提示：Compact 模式适合小屏幕或需要展示更多内容的场景。</p>
+                        </blockquote>
+                        
+                        <h3>功能列表</h3>
+                        
+                        <ul>
+                            <li>支持自动明暗主题切换</li>
+                            <li>精确复刻 GitHub 样式</li>
+                            <li>完整的 Markdown 元素支持
+                                <ul>
+                                    <li>标题 (h1-h6)</li>
+                                    <li>段落和引用</li>
+                                    <li>有序和无序列表</li>
+                                    <li>代码块和行内代码</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <h2>自定义间距</h2>
+                        
+                        <p>除了使用 <code>.compact</code> 类，还可以通过 CSS 变量自定义间距：</p>
+                    </article>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <h3>如何使用 Compact 模式：</h3>
+                <ul>
+                    <li><strong>方式 1</strong>：添加 <code>compact</code> 类：<code>class="markdown-body compact"</code></li>
+                    <li><strong>方式 2</strong>：通过 CSS 变量自定义：设置 <code>--spacing-*</code> 变量</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const btnComparison = document.getElementById('btn-comparison');
+        const btnNormal = document.getElementById('btn-normal');
+        const btnCompact = document.getElementById('btn-compact');
+        
+        const comparisonView = document.getElementById('comparison-view');
+        const normalView = document.getElementById('normal-view');
+        const compactView = document.getElementById('compact-view');
+        
+        function setActive(button) {
+            [btnComparison, btnNormal, btnCompact].forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+        }
+        
+        function showView(view) {
+            [comparisonView, normalView, compactView].forEach(v => v.classList.remove('active'));
+            view.classList.add('active');
+        }
+        
+        btnComparison.addEventListener('click', () => {
+            setActive(btnComparison);
+            showView(comparisonView);
+        });
+        
+        btnNormal.addEventListener('click', () => {
+            setActive(btnNormal);
+            showView(normalView);
+        });
+        
+        btnCompact.addEventListener('click', () => {
+            setActive(btnCompact);
+            showView(compactView);
+        });
+    </script>
+</body>
+</html>
